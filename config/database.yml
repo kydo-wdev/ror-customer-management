@@ -13,6 +13,7 @@ default: &default
   username: <%= ENV['SUPABASE_DB_USER'] %>
   password: <%= ENV['SUPABASE_DB_PASSWORD'] %>
   pool: 5
+  sslmode: require
 
 development:
   <<: *default
