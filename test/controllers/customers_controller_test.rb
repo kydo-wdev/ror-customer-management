@@ -1,8 +1,14 @@
+
 require "test_helper"
 
 class CustomersControllerTest < ActionDispatch::IntegrationTest
-  setup do
-    @customer = customers(:one)
+  def setup
+    @customer = Customer.create!(
+      first_name: "Test",
+      last_name: "User",
+      date_of_birth: Date.today,
+      phone_number: "09123456789"
+    )
   end
 
   test "should get index" do
@@ -17,9 +23,8 @@ class CustomersControllerTest < ActionDispatch::IntegrationTest
 
   test "should create customer" do
     assert_difference("Customer.count") do
-      post customers_url, params: { customer: { date_of_birth: @customer.date_of_birth, first_name: @customer.first_name, last_name: @customer.last_name, phone_number: @customer.phone_number } }
+      post customers_url, params: { customer: { date_of_birth: Date.today, first_name: "New", last_name: "Customer", phone_number: "09998887777" } }
     end
-
     assert_redirected_to customer_url(Customer.last)
   end
 
@@ -34,7 +39,7 @@ class CustomersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update customer" do
-    patch customer_url(@customer), params: { customer: { date_of_birth: @customer.date_of_birth, first_name: @customer.first_name, last_name: @customer.last_name, phone_number: @customer.phone_number } }
+    patch customer_url(@customer), params: { customer: { date_of_birth: Date.today, first_name: "Updated", last_name: "Customer", phone_number: "09998887777" } }
     assert_redirected_to customer_url(@customer)
   end
 
@@ -42,7 +47,6 @@ class CustomersControllerTest < ActionDispatch::IntegrationTest
     assert_difference("Customer.count", -1) do
       delete customer_url(@customer)
     end
-
     assert_redirected_to customers_url
   end
 end
